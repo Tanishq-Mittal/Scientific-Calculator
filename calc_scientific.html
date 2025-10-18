@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Scientific Calculator</h2>
+  <input type="text" id="sciDisplay">
+  <div class="buttons">
+    <button onclick="appendValue('Math.sin(', true)">sin</button>
+    <button onclick="appendValue('Math.cos(', true)">cos</button>
+    <button onclick="appendValue('Math.tan(', true)">tan</button>
+    <button onclick="appendValue('Math.sqrt(', true)">sqrt</button>
+    <button onclick="appendValue('Math.pow(', true)">x^y</button>
+    <button onclick="appendValue('Math.PI')">PI</button>
+    <button onclick="appendValue('Math.E')">e</button>
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="calculate()">=</button>
+  </div>
+  <div id="footer-placeholder"></div>
+  <footer></footer>
+  <script src="footer.js"></script>
+  <script src="calculator.js"></script>
+</body>
+</html>

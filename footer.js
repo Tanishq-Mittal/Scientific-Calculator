@@ -1,0 +1,1 @@
+document.getElementsByTagName("footer")[0].innerHTML = "<p>&copy; 2025 Engineering Tools Dashboard | Created by Tanishq Mittal</p>";

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Ohm's Law Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Ohm's Law (V = I × R)</h2>
+  <input type="number" id="current" placeholder="Current (I) in Amps">
+  <input type="number" id="resistance" placeholder="Resistance (R) in Ohms">
+  <button onclick="calculateVoltage()">Calculate Voltage</button>
+  <p id="voltageResult"></p>
+  <div id="footer-placeholder"></div>
+  <footer></footer>
+  <script src="footer.js"></script>
+  <script>
+    function calculateVoltage() {
+      let I = parseFloat(document.getElementById("current").value);
+      let R = parseFloat(document.getElementById("resistance").value);
+      let V = I * R;
+      document.getElementById("voltageResult").innerText = "Voltage (V) = " + V + " V";
+    }
+  </script>
+</body>
+</html>

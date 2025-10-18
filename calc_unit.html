@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Unit Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Unit Converter</h2>
+  <select id="unitType" onchange="updatePlaceholder()">
+    <option value="mToKm">Meters to Kilometers</option>
+    <option value="kmToM">Kilometers to Meters</option>
+    <option value="kgToG">Kilograms to Grams</option>
+    <option value="gToKg">Grams to Kilograms</option>
+    <option value="cToF">Celsius to Fahrenheit</option>
+    <option value="fToC">Fahrenheit to Celsius</option>
+    <option value="kmphToMps">Km/h to m/s</option>
+    <option value="mpsToKmph">m/s to Km/h</option>
+  </select>
+  <input type="number" id="unitInput" placeholder="Enter value">
+  <button onclick="convertUnit()">Convert</button>
+  <p id="unitOutput"></p>
+  <script>
+    function updatePlaceholder() {
+      const type = document.getElementById("unitType").value;
+      const input = document.getElementById("unitInput");
+      switch (type) {
+        case "mToKm": input.placeholder = "Enter meters"; break;
+        case "kmToM": input.placeholder = "Enter kilometers"; break;
+        case "kgToG": input.placeholder = "Enter kilograms"; break;
+        case "gToKg": input.placeholder = "Enter grams"; break;
+        case "cToF": input.placeholder = "Enter Celsius"; break;
+        case "fToC": input.placeholder = "Enter Fahrenheit"; break;
+        case "kmphToMps": input.placeholder = "Enter km/h"; break;
+        case "mpsToKmph": input.placeholder = "Enter m/s"; break;
+      }
+    }
+
+    function convertUnit() {
+      const type = document.getElementById("unitType").value;
+      const value = parseFloat(document.getElementById("unitInput").value);
+      let result = "";
+      switch (type) {
+        case "mToKm":
+          result = value + " meters = " + (value / 1000) + " kilometers";
+          break;
+        case "kmToM":
+          result = value + " kilometers = " + (value * 1000) + " meters";
+          break;
+        case "kgToG":
+          result = value + " kg = " + (value * 1000) + " grams";
+          break;
+        case "gToKg":
+          result = value + " grams = " + (value / 1000) + " kg";
+          break;
+        case "cToF":
+          result = value + " °C = " + ((value * 9 / 5) + 32).toFixed(2) + " °F";
+          break;
+        case "fToC":
+          result = value + " °F = " + ((value - 32) * 5 / 9).toFixed(2) + " °C";
+          break;
+        case "kmphToMps":
+          result = value + " km/h = " + (value * 5 / 18).toFixed(2) + " m/s";
+          break;
+        case "mpsToKmph":
+          result = value + " m/s = " + (value * 18 / 5).toFixed(2) + " km/h";
+          break;
+      }
+      document.getElementById("unitOutput").innerText = result;
+    }
+  </script>
+  <div id="footer-placeholder"></div>
+  <footer></footer>
+  <script src="footer.js"></script>
+</body>
+</html>
